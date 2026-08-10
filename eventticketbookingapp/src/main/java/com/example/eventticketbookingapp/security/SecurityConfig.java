@@ -1,22 +1,23 @@
 package com.example.eventticketbookingapp.security;
 
-import com.example.eventticketbookingapp.repository.UserRepository;
-import com.example.eventticketbookingapp.service.UserService;
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-import java.util.List;
+import com.example.eventticketbookingapp.repository.UserRepository;
+import com.example.eventticketbookingapp.service.UserService;
 
 @Configuration
 public class SecurityConfig {
@@ -52,9 +53,14 @@ public class SecurityConfig {
 				.cors(Customizer.withDefaults())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(authorize -> authorize
-						.requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/favicon.ico", "/auth/**", "/error").permitAll()
+						.requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/favicon.ico", "/error", "/dashboard.html", "/admin-create-event.html").permitAll()
+						.requestMatchers("/auth/register", "/auth/login", "/auth/admin/login").permitAll()
 						.requestMatchers(HttpMethod.GET, "/events/**").permitAll()
-						.requestMatchers("/admin/**").hasRole("ADMIN")
+						.requestMatchers(HttpMethod.POST, "/events/**", "/events").hasRole("ADMIN")
+						.requestMatchers(HttpMethod.PUT, "/events/**").hasRole("ADMIN")
+						.requestMatchers(HttpMethod.DELETE, "/events/**").hasRole("ADMIN")
+						.requestMatchers("/admin/**", "/admin/users/**").hasRole("ADMIN")
+						.requestMatchers(HttpMethod.POST, "/bookings").authenticated()
 						.anyRequest().authenticated())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 		return http.build();

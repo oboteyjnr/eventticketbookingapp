@@ -1,11 +1,8 @@
 package com.example.eventticketbookingapp.controller;
 
-import com.example.eventticketbookingapp.dto.CreateRequest;
-import com.example.eventticketbookingapp.dto.LoginRequestDTO;
-import com.example.eventticketbookingapp.dto.UserDTO;
-import com.example.eventticketbookingapp.model.User;
-import com.example.eventticketbookingapp.security.JwtUtil;
-import com.example.eventticketbookingapp.service.UserService;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -14,8 +11,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import com.example.eventticketbookingapp.dto.CreateRequest;
+import com.example.eventticketbookingapp.dto.LoginRequestDTO;
+import com.example.eventticketbookingapp.dto.UserDTO;
+import com.example.eventticketbookingapp.exception.BadRequestException;
+import com.example.eventticketbookingapp.model.User;
+import com.example.eventticketbookingapp.security.JwtUtil;
+import com.example.eventticketbookingapp.service.UserService;
 
 @RestController
 @RequestMapping("/auth")
@@ -39,6 +41,15 @@ public class AuthController {
 	@PostMapping("/login")
 	public ResponseEntity<Map<String, Object>> login(@RequestBody LoginRequestDTO loginRequestDTO) {
 		User authenticatedUser = userService.authenticate(loginRequestDTO.getEmail(), loginRequestDTO.getPassword());
+		return ResponseEntity.ok(successResponse(authenticatedUser));
+	}
+
+	@PostMapping("/admin/login")
+	public ResponseEntity<Map<String, Object>> adminLogin(@RequestBody LoginRequestDTO loginRequestDTO) {
+		User authenticatedUser = userService.authenticate(loginRequestDTO.getEmail(), loginRequestDTO.getPassword());
+		if (!"ADMIN".equalsIgnoreCase(authenticatedUser.getRole())) {
+			throw new BadRequestException("Admin account required");
+		}
 		return ResponseEntity.ok(successResponse(authenticatedUser));
 	}
 

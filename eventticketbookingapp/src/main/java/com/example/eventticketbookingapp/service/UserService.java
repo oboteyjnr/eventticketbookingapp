@@ -1,14 +1,16 @@
 package com.example.eventticketbookingapp.service;
 
-import com.example.eventticketbookingapp.model.User;
-import com.example.eventticketbookingapp.exception.BadRequestException;
-import com.example.eventticketbookingapp.exception.ResourceNotFoundException;
-import com.example.eventticketbookingapp.repository.UserRepository;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import com.example.eventticketbookingapp.exception.BadRequestException;
+import com.example.eventticketbookingapp.exception.ResourceNotFoundException;
+import com.example.eventticketbookingapp.model.User;
+import com.example.eventticketbookingapp.repository.UserRepository;
 
 @Service
 public class UserService {
@@ -34,11 +36,30 @@ public class UserService {
 	}
 
 	public User registerUser(User user) {
+		return saveUser(user, false);
+	}
+
+	public User createUserForAdmin(User user) {
+		return saveUser(user, true);
+	}
+
+	private User saveUser(User user, boolean allowAdminRole) {
 		user.setPassword(passwordEncoder.encode(user.getPassword()));
-		if (user.getRole() == null || user.getRole().isBlank()) {
+		String normalizedRole = normalizeRole(user.getRole());
+		if (allowAdminRole) {
+			user.setRole(normalizedRole);
+		} else {
 			user.setRole("USER");
 		}
 		return userRepository.save(user);
+	}
+
+	private String normalizeRole(String role) {
+		if (role == null || role.isBlank()) {
+			return "USER";
+		}
+		String normalized = role.trim().toUpperCase(Locale.ROOT);
+		return "ADMIN".equals(normalized) ? "ADMIN" : "USER";
 	}
 
 	public User updateUser(Long id, User details) {

@@ -1,10 +1,7 @@
 package com.example.eventticketbookingapp.controller;
 
-import com.example.eventticketbookingapp.dto.CreateRequest;
-import com.example.eventticketbookingapp.dto.UpdateRequest;
-import com.example.eventticketbookingapp.dto.UserDTO;
-import com.example.eventticketbookingapp.model.User;
-import com.example.eventticketbookingapp.service.UserService;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -17,7 +14,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import com.example.eventticketbookingapp.dto.CreateRequest;
+import com.example.eventticketbookingapp.dto.UpdateRequest;
+import com.example.eventticketbookingapp.dto.UserDTO;
+import com.example.eventticketbookingapp.model.User;
+import com.example.eventticketbookingapp.service.UserService;
 
 @RestController
 @RequestMapping("/admin/users")
@@ -44,7 +45,7 @@ public class AdminUserManagementController {
 
 	@PostMapping
 	public ResponseEntity<UserDTO> createUser(@RequestBody @Validated(CreateRequest.class) UserDTO userDTO) {
-		User savedUser = userService.registerUser(toEntity(userDTO));
+		User savedUser = userService.createUserForAdmin(toEntity(userDTO));
 		return ResponseEntity.status(HttpStatus.CREATED).body(toDto(savedUser));
 	}
 

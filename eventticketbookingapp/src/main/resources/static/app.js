@@ -100,6 +100,7 @@ async function handleRegister(event) {
     updateSessionInfo();
     showToast('Registration successful', 'success');
     event.target.reset();
+    window.open('/dashboard.html', '_blank', 'noopener');
     await loadBookings();
 }
 
@@ -127,6 +128,7 @@ async function handleLogin(event) {
     updateSessionInfo();
     showToast('Login successful', 'success');
     event.target.reset();
+    window.open('/dashboard.html', '_blank', 'noopener');
     await loadBookings();
 }
 
