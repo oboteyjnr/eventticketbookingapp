@@ -52,7 +52,7 @@ public class SecurityConfig {
 				.cors(Customizer.withDefaults())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(authorize -> authorize
-						.requestMatchers("/auth/**", "/error").permitAll()
+						.requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/favicon.ico", "/auth/**", "/error").permitAll()
 						.requestMatchers(HttpMethod.GET, "/events/**").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
 						.anyRequest().authenticated())

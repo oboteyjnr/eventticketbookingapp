@@ -1,0 +1,193 @@
+:root {
+    --bg-1: #07111f;
+    --bg-2: #0d1b2a;
+    --bg-3: #16253a;
+    --accent: #6ae4ff;
+    --accent-2: #ffe082;
+    --text-main: #eef4fb;
+    --text-muted: #a9b7c9;
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(106, 228, 255, 0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 224, 130, 0.12), transparent 28%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2) 40%, var(--bg-3));
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.nav-shell {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    background: rgba(7, 17, 31, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.letter-spaced {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-shell {
+    padding: 4rem 0 2rem;
+}
+
+.eyebrow {
+    display: inline-flex;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.status-card,
+.panel-card,
+.mini-shell {
+    background: rgba(11, 21, 36, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+}
+
+.status-card {
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-card::before {
+    content: "";
+    position: absolute;
+    inset: auto -20% -35% auto;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(106, 228, 255, 0.28), transparent 65%);
+}
+
+.status-card__badge {
+    display: inline-flex;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(106, 228, 255, 0.14);
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stack-list li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stack-list li:last-child {
+    border-bottom: 0;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.panel-card {
+    padding: 1.5rem;
+}
+
+.panel-head {
+    margin-bottom: 1rem;
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+.form-control:focus {
+    border-color: rgba(106, 228, 255, 0.55);
+    box-shadow: 0 0 0 0.2rem rgba(106, 228, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+}
+
+.form-control::placeholder {
+    color: rgba(238, 244, 251, 0.45);
+}
+
+.mini-shell {
+    padding: 1rem;
+    color: var(--text-muted);
+}
+
+.events-card,
+.booking-card {
+    background: rgba(11, 21, 36, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 1.25rem;
+    height: 100%;
+}
+
+.card-meta {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+}
+
+.stacked-cards {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.toast {
+    background: rgba(9, 18, 31, 0.96);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reveal {
+    animation: rise 0.7s ease both;
+}
+
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 991px) {
+    .section-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-shell {
+        padding-top: 2.5rem;
+    }
+
+    .status-card,
+    .panel-card {
+        border-radius: 18px;
+    }
+}
